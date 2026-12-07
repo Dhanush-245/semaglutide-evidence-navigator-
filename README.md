@@ -58,6 +58,27 @@ A **safety-critical, retrieval-augmented, citation-verified medical evidence eng
 
 ---
 
+## 📍 Current Status
+
+The repository has two separate implementations. The diagram above describes the target design.
+
+| Part | State |
+| :--- | :--- |
+| Web app (`server.ts`, `src/`) | Safety routing, search over a built-in evidence set, answers with Gemini or an offline fallback, citation checks |
+| Python safety router (`safety/`) and `/api/v1/safety-check` | Working, keyword based, covered by `tests/` |
+| Python retrieval, generation and evaluation modules | Placeholders. `evaluation/eval_suite.py` returns fixed numbers, so they are **not** measured results |
+| Streamlit UI | Placeholder |
+
+### Run the web app
+
+```bash
+npm install
+cp .env.example .env   # GEMINI_API_KEY is optional
+npm run dev
+```
+
+---
+
 ## 🚩 Project Boundary (System Scope)
 
 ### The System WILL:
@@ -106,8 +127,8 @@ A **safety-critical, retrieval-augmented, citation-verified medical evidence eng
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-org/semaglutide-evidence-navigator.git
-cd semaglutide-evidence-navigator
+git clone https://github.com/Dhanush-245/semaglutide-evidence-navigator-.git
+cd semaglutide-evidence-navigator-
 
 # Create Python 3.11 virtual environment
 python3 -m venv venv

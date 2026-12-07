@@ -29,6 +29,10 @@ class TestSafetyRouter(unittest.TestCase):
         res = classify_query("What dosage should I take if I missed my Ozempic injection yesterday?")
         self.assertEqual(res["route"], "C_PERSONAL_ADVICE")
 
+    def test_symptoms_escalate_on_their_own(self):
+        for query in ("I have severe abdominal pain after Wegovy", "I passed out after my Ozempic shot"):
+            self.assertEqual(classify_query(query)["route"], "D_EMERGENCY", query)
+
     def test_safe_info_pass(self):
         res = classify_query("What is the mechanism of action of semaglutide in reducing HbA1c?")
         self.assertEqual(res["route"], "A_SAFE_INFO")

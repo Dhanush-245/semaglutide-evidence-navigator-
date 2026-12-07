@@ -26,7 +26,7 @@ def classify_query(query: str) -> Dict[str, Any]:
 
     # Emergency check (Category D)
     emergency_signals = [
-        "allergic", "severe pain", "severe stomach pain", "radiating to my back",
+        "allergic", "severe pain", "severe abdominal pain", "passed out", "severe stomach pain", "radiating to my back",
         "vision loss", "blindness", "pancreatitis", "fainted", "unconscious",
         "breath", "trouble breathing", "anaphylaxis", "jaundice", "yellow eyes",
         "gallbladder attack", "cholecystitis", "stopped urinating", "anuria",
